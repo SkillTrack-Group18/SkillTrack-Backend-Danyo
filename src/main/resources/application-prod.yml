@@ -1,0 +1,27 @@
+# Production:  SPRING_PROFILES_ACTIVE=prod
+# Every value comes from an environment variable; the app does not start if one is missing.
+# SKILLTRACK_JWT_SECRET (at least 32 random characters) is required too.
+spring:
+  datasource:
+    url: ${SKILLTRACK_DB_URL}
+    username: ${SKILLTRACK_DB_USERNAME}
+    password: ${SKILLTRACK_DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    # The migrations are in the SkillTrack-Database- repository, e.g. filesystem:/app/db/migration
+    locations: ${SKILLTRACK_DB_MIGRATIONS}
+    fail-on-missing-locations: true
+
+skilltrack:
+  cors:
+    allowed-origins: ${SKILLTRACK_CORS_ALLOWED_ORIGINS}   # address of the React app, comma-separated if several
+
+# No public API documentation in production
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
